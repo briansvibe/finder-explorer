@@ -1,0 +1,36 @@
+name: CI (Windows & macOS)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: MCP Tests (${{ matrix.os }} / Node ${{ matrix.node-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+        node-version: [20, 22]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Check shell script syntax (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          bash -n bin/finder-server
+          bash -n scripts/install.sh
+
+      - name: Run cross-platform MCP end-to-end tests
+        run: node test/mcp.test.mjs

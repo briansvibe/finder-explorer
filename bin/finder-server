@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Ensure common macOS/Linux Node.js installation paths are searchable
+# even when Antigravity launches from a GUI environment with a minimal PATH.
+EXTRA_PATHS=(
+  "/opt/homebrew/bin"
+  "/usr/local/bin"
+  "${HOME}/.volta/bin"
+  "${HOME}/.local/share/mise/shims"
+  "${HOME}/.asdf/shims"
+  "${HOME}/.fnm/aliases/default/bin"
+  "${HOME}/Library/Application Support/fnm/aliases/default/bin"
+)
+
+if [[ -d "${HOME}/.nvm/versions/node" ]]; then
+  NVM_LATEST="$(ls -1 "${HOME}/.nvm/versions/node" 2>/dev/null | sort -V | tail -n 1 || true)"
+  if [[ -n "${NVM_LATEST}" && -d "${HOME}/.nvm/versions/node/${NVM_LATEST}/bin" ]]; then
+    EXTRA_PATHS+=("${HOME}/.nvm/versions/node/${NVM_LATEST}/bin")
+  fi
+fi
+
+for dir in "${EXTRA_PATHS[@]}"; do
+  if [[ -d "${dir}" && ":${PATH}:" != *":${dir}:"* ]]; then
+    PATH="${dir}:${PATH}"
+  fi
+done
+export PATH
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "finder-explorer: Node.js (>=18) not found in PATH (${PATH}). Please install Node.js." >&2
+  exit 127
+fi
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PLUGIN_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+
+exec node "${PLUGIN_ROOT}/server/index.mjs" "$@"

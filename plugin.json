@@ -1,0 +1,13 @@
+{
+  "name": "finder-explorer",
+  "displayName": "文件浏览器",
+  "description": "Antigravity 跨平台文件浏览器插件（支持 Windows 资源管理器 / macOS 访达 / Linux）：在聊天消息流中内嵌可双击的文件卡片，并提供侧边栏文件与产出浏览器，一键定位、预览、打开或复制文件路径。",
+  "version": "1.2.0",
+  "repository": "https://github.com/briancjw/finder-explorer",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "在消息里展示最近生成的 Antigravity 产出文件卡片",
+    "打开文件浏览器面板，查看工作区和最近产出文件",
+    "在资源管理器中定位当前工作区的文件"
+  ]
+}
