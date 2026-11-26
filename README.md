@@ -1,6 +1,6 @@
 # 文件浏览器 (`finder-explorer`) — Windows & macOS 跨平台增强版
 
-[![CI (Windows & macOS)](https://github.com/briancjw/finder-explorer/actions/workflows/ci.yml/badge.svg)](https://github.com/briancjw/finder-explorer/actions/workflows/ci.yml)
+[![CI (Windows & macOS)](https://github.com/briansvibe/finder-explorer/actions/workflows/ci.yml/badge.svg)](https://github.com/briansvibe/finder-explorer/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 一个**零外部依赖**的 **Antigravity MCP App 插件**，同时支持 **Windows（资源管理器）**、**macOS（访达）** 与 **Linux**。让你可以在 Antigravity 的**聊天消息流**和**侧边栏**中直接双击任意文件，弹出系统文件管理器并高亮定位该文件，同时支持侧边栏代码/文件预览、系统默认程序打开与一键复制路径。
@@ -32,13 +32,13 @@
 ### Windows（PowerShell 一键安装）
 
 ```powershell
-git clone https://github.com/briancjw/finder-explorer.git "$HOME\.gemini\config\plugins\finder-explorer"
+git clone https://github.com/briansvibe/finder-explorer.git "$HOME\.gemini\config\plugins\finder-explorer"
 ```
 
 或者运行仓库内的安装/更新脚本：
 
 ```powershell
-irm https://raw.githubusercontent.com/briancjw/finder-explorer/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/briansvibe/finder-explorer/main/scripts/install.ps1 | iex
 ```
 
 ### macOS / Linux（终端一键安装）
@@ -46,13 +46,13 @@ irm https://raw.githubusercontent.com/briancjw/finder-explorer/main/scripts/inst
 推荐使用 `install.sh`，它会自动将 `mcp_config.json` 切换到 `bin/finder-server` 启动器（自动兼容 Homebrew / nvm / fnm / volta / mise / asdf 安装的 Node.js，避免 macOS 图形界面进程 PATH 缺失问题）：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/briancjw/finder-explorer/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/briansvibe/finder-explorer/main/scripts/install.sh | bash
 ```
 
 也可以手动克隆后配置：
 
 ```bash
-git clone https://github.com/briancjw/finder-explorer.git ~/.gemini/config/plugins/finder-explorer
+git clone https://github.com/briansvibe/finder-explorer.git ~/.gemini/config/plugins/finder-explorer
 chmod +x ~/.gemini/config/plugins/finder-explorer/bin/finder-server
 ```
 

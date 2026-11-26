@@ -1,6 +1,6 @@
 ﻿$ErrorActionPreference = 'Stop'
 
-$RepoUrl = if ($env:FINDER_EXPLORER_REPO) { $env:FINDER_EXPLORER_REPO } else { 'https://github.com/briancjw/finder-explorer.git' }
+$RepoUrl = if ($env:FINDER_EXPLORER_REPO) { $env:FINDER_EXPLORER_REPO } else { 'https://github.com/briansvibe/finder-explorer.git' }
 $PluginRoot = Join-Path $HOME '.gemini\config\plugins'
 $PluginDir = Join-Path $PluginRoot 'finder-explorer'
 

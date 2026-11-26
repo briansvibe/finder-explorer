@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_URL="${FINDER_EXPLORER_REPO:-https://github.com/briancjw/finder-explorer.git}"
+REPO_URL="${FINDER_EXPLORER_REPO:-https://github.com/briansvibe/finder-explorer.git}"
 PLUGIN_DIR="${HOME}/.gemini/config/plugins/finder-explorer"
 
 mkdir -p "$(dirname "${PLUGIN_DIR}")"
